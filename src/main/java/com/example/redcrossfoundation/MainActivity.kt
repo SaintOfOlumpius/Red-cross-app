@@ -12,6 +12,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.redcrossfoundation.ui.screens.DonationScreen
 import com.example.redcrossfoundation.ui.screens.DonorsPage
 import com.example.redcrossfoundation.ui.screens.HomeScreen
 import com.example.redcrossfoundation.ui.screens.LoginScreen
@@ -60,6 +61,16 @@ class MainActivity : ComponentActivity() {
                                 navController = navController,
                                 campaignId = campaignId,
                                 campaignViewModel = campaignViewModel
+                            )
+                        }
+                        
+                        composable("donate/{campaignId}") { backStackEntry ->
+                            val campaignId = backStackEntry.arguments?.getString("campaignId")?.toLongOrNull() ?: 1L
+                            DonationScreen(
+                                navController = navController,
+                                campaignId = campaignId,
+                                campaignViewModel = campaignViewModel,
+                                userViewModel = userViewModel
                             )
                         }
                     }

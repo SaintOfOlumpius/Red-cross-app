@@ -77,6 +77,12 @@ class CampaignViewModel(
             }
         }
     }
+    
+    suspend fun makeDonation(campaignId: Long, amount: Double, donation: com.example.redcrossfoundation.data.entity.Donation) {
+        repository.makeDonation(campaignId, amount, donation)
+        // Refresh the selected campaign to show updated amounts
+        selectCampaign(campaignId)
+    }
 }
 
 class CampaignViewModelFactory(

@@ -394,7 +394,7 @@ fun DonorsPage(
 
                 // Call to Action Buttons
                 Button(
-                    onClick = { /* TODO: Donate */ },
+                    onClick = { navController.navigate("donate/$campaignId") },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(60.dp)
